@@ -1,0 +1,36 @@
+import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/usecases/usecase.dart';
+import '../entities/review_entity.dart';
+import '../repositories/review_repository.dart';
+
+class CreateReviewUseCase implements UseCase<ReviewEntity, CreateReviewParams> {
+  final ReviewRepository repository;
+
+  CreateReviewUseCase(this.repository);
+
+  @override
+  Future<Either<Failure, ReviewEntity>> call(CreateReviewParams params) async {
+    return await repository.createReview(
+      productId: params.productId,
+      rating: params.rating,
+      comment: params.comment,
+    );
+  }
+}
+
+class CreateReviewParams extends Equatable {
+  final int productId;
+  final double rating;
+  final String comment;
+
+  const CreateReviewParams({
+    required this.productId,
+    required this.rating,
+    required this.comment,
+  });
+
+  @override
+  List<Object?> get props => [productId, rating, comment];
+}
